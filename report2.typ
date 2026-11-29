@@ -4,10 +4,6 @@
 *Programming language:* Java \
 *Track:* Display Shop
 
-*Answer each section briefly, using your own code as examples.
-Do not write textbook definitions without showing where the concept
-appears in your program.*
-
 == 1. The logger, split in three
 - What is the single responsibility of Logger, Formatter, and ConsoleSink?
 *ConsoleSink* takes care of writing any text into the console (as if flushing it down a sink). The *Formatter* takes care of, well, formatting how the log message looks like. And in the end, the *Logger* is responsible for taking a message and using both the *ConsoleSink* and the *Formatter* to complete the process of logging a message.

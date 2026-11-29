@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class DisplayManager {
@@ -34,6 +35,18 @@ public class DisplayManager {
     for (int i = 1; i < this.assignedDisplays.size(); i++) {
       this.assignedDisplays.get(i - 1).compareWithMonitor(this.assignedDisplays.get(i));
     }
+  }
+
+  // assist in having best two displays
+  public List<Display> best(int topN) {
+    this.assignedDisplays.sort(Comparator.comparingDouble(display -> display.getSize()));
+
+    ArrayList<Display> topNDisplays = new ArrayList<>();
+    for (int i = this.assignedDisplays.size() - 1; i >= this.assignedDisplays.size() - 1 - topN; i--) {
+      topNDisplays.add(this.assignedDisplays.get(i));
+    }
+
+    return topNDisplays;
   }
 
   public String getName() {

@@ -23,7 +23,7 @@ public class Display {
     return this.model;
   }
 
-  private double getSize() {
+  public Double getSize() {
     return Math.sqrt(width * width + height * height) / ppi;
   }
 

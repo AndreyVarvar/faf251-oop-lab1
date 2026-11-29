@@ -65,6 +65,7 @@ public class Main {
   }
 
   private static void lab2_2(String[] args) throws Exception {
+
     String filename = args[0];
     List<String> commands = CommandReader.read(filename, logger);
 
@@ -196,6 +197,7 @@ public class Main {
     displays.add(d);
   }
 
+  // research sets + hashCode
   private static void addManager(DisplayManager manager) {
     if (getDisplayManager(manager.getName()) != null) {
       logger.warn("A manager with this name (%) already exists.", manager.getName());
