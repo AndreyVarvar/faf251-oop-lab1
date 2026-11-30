@@ -1,9 +1,13 @@
+package src.lab2;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+
+import src.misc.Logger;
 
 public class CommandReader {
   public static List<String> read(String filename, Logger logger) {

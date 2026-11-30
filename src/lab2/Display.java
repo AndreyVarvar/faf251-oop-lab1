@@ -1,3 +1,7 @@
+package src.lab2;
+
+import src.misc.Logger;
+
 public class Display {
   private String model;
   private Integer width; // in pixels
@@ -5,11 +9,11 @@ public class Display {
   private double ppi; // pixels-per-inch
   private Logger logger;
 
-  Display(String model, Integer width, Integer height, double ppi) {
+  public Display(String model, Integer width, Integer height, double ppi) {
     this(model, width, height, ppi, new Logger(model));
   }
 
-  Display(String model, Integer width, Integer height, double ppi, Logger logger) {
+  public Display(String model, Integer width, Integer height, double ppi, Logger logger) {
     this.model = model;
     this.width = width;
     this.height = height;

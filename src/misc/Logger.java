@@ -1,3 +1,10 @@
+package src.misc;
+
+import src.formatter.Formatter;
+import src.formatter.PatternFormatter;
+import src.sink.ConsoleSink;
+import src.sink.Sink;
+
 public class Logger {
   private String name;
   private static Level level = Level.INFO;
@@ -11,13 +18,13 @@ public class Logger {
     ERROR
   }
 
-  Logger(String name) {
+  public Logger(String name) {
     this.name = name;
-    this.formatter = new Formatter();
+    this.formatter = new PatternFormatter();
     this.sink = new ConsoleSink();
   }
 
-  Logger(String name, Formatter formatter, Sink sink) {
+  public Logger(String name, Formatter formatter, Sink sink) {
     this.name = name;
     this.formatter = formatter;
     this.sink = sink;
@@ -28,22 +35,22 @@ public class Logger {
   }
 
   public void trace(String message, Object... args) {
-    this.log(Logger.Level.TRACE, Formatter.Color.YELLOW, message, args);
+    this.log(Logger.Level.TRACE, TextColor.YELLOW, message, args);
   }
 
   public void info(String message, Object... args) {
-    this.log(Logger.Level.INFO, Formatter.Color.BLUE, message, args);
+    this.log(Logger.Level.INFO, TextColor.BLUE, message, args);
   }
 
   public void warn(String message, Object... args) {
-    this.log(Logger.Level.WARN, Formatter.Color.ORANGE, message, args);
+    this.log(Logger.Level.WARN, TextColor.ORANGE, message, args);
   }
 
   public void error(String message, Object... args) {
-    this.log(Logger.Level.ERROR, Formatter.Color.RED, message, args);
+    this.log(Logger.Level.ERROR, TextColor.RED, message, args);
   }
 
-  private void log(Level logLevel, Formatter.Color color, String message, Object... args) {
+  private void log(Level logLevel, TextColor color, String message, Object... args) {
     if (logLevel.ordinal() < Logger.level.ordinal()) {
       return;
     }

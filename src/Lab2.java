@@ -1,70 +1,27 @@
+package src;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Main {
+import src.lab2.CommandReader;
+import src.lab2.Display;
+import src.lab2.DisplayManager;
+import src.misc.Logger;
+import src.misc.Tokens;
+
+public class Lab2 extends Main {
   private static ArrayList<Display> displays = new ArrayList<>();
   private static ArrayList<DisplayManager> managers = new ArrayList<>();
 
-  private static Formatter formatter = new Formatter();
-  private static Sink sink = new ConsoleSink();
-  private static Logger logger = new Logger("main", formatter, sink);
+  private static Logger logger = new Logger("lab2", formatter, sink);
 
-  public static void main(String[] args) throws Exception {
+  public static void main(String[] args) {
     Logger.setLogLevel(Logger.Level.TRACE);
 
-    // lab1();
-    // lab2_1();
-    lab2_2(args);
-  }
-
-  private static Logger newLogger(String name) {
-    return new Logger(name, formatter, sink);
-  }
-
-  private static void lab1() {
-    // Logger
-    Logger loggerTest = new Logger("test");
-
-    Logger.setLogLevel(Logger.Level.TRACE);
-    loggerTest.trace("setup");
-    loggerTest.info("program start");
-    loggerTest.error("Something broke");
-    loggerTest.warn("Ignoring the broke");
-
-    Logger.setLogLevel(Logger.Level.WARN);
-    loggerTest.info("hello");
-    loggerTest.error("something broke again");
-
-    // Parentheses validator
-    String[] testCases = { "()", ")((()))", "(", "(())((()())())" };
-
-    Logger.setLogLevel(Logger.Level.TRACE);
-    for (String testCase : testCases) {
-      System.out.println(testCase);
-      ParenthesesValidator.test(testCase);
+    if (args.length == 0) {
+      System.out.println("Usage: java src/Lab2.java <filepath.txt>");
+      return;
     }
-  }
-
-  private static void lab2_1() {
-    Display d1 = new Display("Random dispaly", 1000, 500, 100);
-    Display d2 = new Display("Grandma's TV", 500, 300, 20);
-    Display d3 = new Display("Acer CB2 CB382CURbmiiphuzx", 10000, 6000, 99);
-
-    DisplayManager m1 = new DisplayManager("Bomba");
-    m1.assignDisplay(d1);
-    m1.assignDisplay(d2);
-    DisplayManager m2 = new DisplayManager("Target");
-    m2.assignDisplay(d2);
-    m2.assignDisplay(d3);
-
-    // m1.assist();
-    // m2.assist();
-
-    m1.buyDisplay(d2);
-    m2.assist();
-  }
-
-  private static void lab2_2(String[] args) throws Exception {
 
     String filename = args[0];
     List<String> commands = CommandReader.read(filename, logger);
@@ -142,6 +99,43 @@ public class Main {
 
   }
 
+  private static void addDisplay(Display d) {
+    if (getDisplay(d.getModel()) != null) {
+      logger.warn("A logger with this name (%) already exists.");
+    }
+
+    displays.add(d);
+  }
+
+  private static Display getDisplay(String model) {
+    for (Display d : displays) {
+      if (d.getModel().equals(model)) {
+        return d;
+      }
+    }
+
+    return null;
+  }
+
+  // research sets + hashCode
+  private static void addManager(DisplayManager manager) {
+    if (getDisplayManager(manager.getName()) != null) {
+      logger.warn("A manager with this name (%) already exists.", manager.getName());
+    }
+
+    managers.add(manager);
+  }
+
+  private static DisplayManager getDisplayManager(String name) {
+    for (DisplayManager m : managers) {
+      if (m.getName().equals(name)) {
+        return m;
+      }
+    }
+
+    return null;
+  }
+
   private static String showErrorLocation(Tokens tokens, int errorTokenIndex, String errorMessage) {
     // returns three lines. Example:
     // Error when executing command:
@@ -187,43 +181,6 @@ public class Main {
 
     logger.info("A manager was added: '%'", name);
     addManager(new DisplayManager(name, newLogger(name)));
-  }
-
-  private static void addDisplay(Display d) {
-    if (getDisplay(d.getModel()) != null) {
-      logger.warn("A logger with this name (%) already exists.");
-    }
-
-    displays.add(d);
-  }
-
-  // research sets + hashCode
-  private static void addManager(DisplayManager manager) {
-    if (getDisplayManager(manager.getName()) != null) {
-      logger.warn("A manager with this name (%) already exists.", manager.getName());
-    }
-
-    managers.add(manager);
-  }
-
-  private static Display getDisplay(String model) {
-    for (Display d : displays) {
-      if (d.getModel().equals(model)) {
-        return d;
-      }
-    }
-
-    return null;
-  }
-
-  private static DisplayManager getDisplayManager(String name) {
-    for (DisplayManager m : managers) {
-      if (m.getName().equals(name)) {
-        return m;
-      }
-    }
-
-    return null;
   }
 
   private static void commandDisplay(Tokens tokens) {

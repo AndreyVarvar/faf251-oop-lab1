@@ -1,26 +1,9 @@
+package src.formatter;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
-interface Formatter {
-  public enum Color {
-    RESET("\u001B[0m"),
-    RED("\u001B[31m"),
-    GREEN("\u001B[32m"),
-    YELLOW("\u001B[33m"),
-    ORANGE("\033[38;5;208m"),
-    BLUE("\u001B[34m");
-
-    private final String colorCode;
-
-    Color(String colorCode) {
-      this.colorCode = colorCode;
-    }
-
-    public String getColorCode() {
-      return this.colorCode;
-    }
-  }
-
+public abstract class AbstractFormatter implements Formatter {
   static Integer indexOf(String message, char toFindIndexOf) {
     char previous = ' '; // if previous == '\', then we ignore the next character
     Integer index = -1;
@@ -46,7 +29,7 @@ interface Formatter {
 
   static String specialCharFormat(String message, Object... args) {
     for (Object arg : args) {
-      Integer index = Formatter.indexOf(message, '%');
+      Integer index = AbstractFormatter.indexOf(message, '%');
       if (index == -1) {
         break;
       }
@@ -66,6 +49,4 @@ interface Formatter {
 
     return formattedTime;
   }
-
-  String format(Logger.Level logLevel, String loggerName, String message, Color color, Object... args);
 }

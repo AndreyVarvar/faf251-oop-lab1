@@ -1,3 +1,5 @@
+package src.sink;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.function.Predicate;

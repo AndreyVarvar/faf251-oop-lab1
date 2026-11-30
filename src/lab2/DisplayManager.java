@@ -1,6 +1,10 @@
+package src.lab2;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import src.misc.Logger;
 
 public class DisplayManager {
   private String name;

@@ -1,8 +1,13 @@
+package src.formatter;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-public class PatternFormatter implements Formatter {
+import src.misc.Logger;
+import src.misc.TextColor;
+
+public class PatternFormatter extends AbstractFormatter {
   private String template;
 
   private static Map<Logger.Level, List<String>> funnyMessages = Map.ofEntries(
@@ -17,7 +22,7 @@ public class PatternFormatter implements Formatter {
 
   private static Random RANDOM = new Random();
 
-  PatternFormatter() {
+  public PatternFormatter() {
     this.template = "[%t] [%l] %n: %m";
   }
 
@@ -25,18 +30,18 @@ public class PatternFormatter implements Formatter {
     this.template = template;
   }
 
-  public String format(Logger.Level logLevel, String loggerName, String message, Color color, Object... args) {
+  public String format(Logger.Level logLevel, String loggerName, String message, TextColor color, Object... args) {
     // first, replace reserved special characters
     message = this.template
-        .replace("%t", Formatter.getTimestamp())
+        .replace("%t", getTimestamp())
         .replace("%l", logLevel.toString())
         .replace("%n", loggerName)
         .replace("%m", message)
         .replace("%r", funnyMessages.get(logLevel).get(RANDOM.nextInt(3))); // forgive me for hardcoded number :P
 
     // then, replace all other '%'
-    message = Formatter.specialCharFormat(message, args);
-    message = color.getColorCode() + message + Color.RESET.getColorCode();
+    message = specialCharFormat(message, args);
+    message = color.getColorCode() + message + TextColor.RESET.getColorCode();
 
     return message;
   }

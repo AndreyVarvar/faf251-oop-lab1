@@ -1,3 +1,7 @@
+package src.lab1;
+
+import src.misc.Logger;
+
 public class ParenthesesValidator {
   static Logger logger = new Logger("Parentheses");
 
