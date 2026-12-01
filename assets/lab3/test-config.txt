@@ -1,3 +1,4 @@
+log.name = "MAIN"
 log.level = "TRACE"
 log.sinks = ["console", "file"]
 log.file = "app.log"

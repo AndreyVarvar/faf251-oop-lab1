@@ -26,7 +26,7 @@ public class PatternFormatter extends AbstractFormatter {
     this.template = "[%t] [%l] %n: %m";
   }
 
-  PatternFormatter(String template) {
+  public PatternFormatter(String template) {
     this.template = template;
   }
 

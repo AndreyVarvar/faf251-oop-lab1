@@ -12,6 +12,10 @@ public class Config {
   Map<String, Object> config = new HashMap<>();
   private Logger logger = new Logger("Config");
 
+  public static Config load(String filename) {
+    return new Config(filename);
+  }
+
   public Config(String filename) {
     Path path = Path.of(filename);
 
@@ -21,7 +25,6 @@ public class Config {
       content = Files.readString(path);
     } catch (IOException e) {
       System.out.println("An error occured when trying to read from the following config file: " + filename);
-      e.printStackTrace();
       System.exit(1);
     }
 
@@ -48,9 +51,10 @@ public class Config {
       // stats with " and ends with "
       //
       // - arrays
-      // starts with [ and ends with ], can contain only integers and strings, all
+      // starts with [ and ends with ], can contain only integers, strings and lists,
+      // all
       // separated by commas. An array can only be of one type: either only integers
-      // or only strings
+      // or only strings or only lists
 
       if (tokens.size() != 2) {
         error(i + 1, "invalid format");
@@ -99,6 +103,10 @@ public class Config {
 
   public Object get(String key) {
     return this.config.get(key);
+  }
+
+  public Object getOr(String key, Object defaultValue) {
+    return this.config.getOrDefault(key, defaultValue);
   }
 
   private List<Object> parseList(String str) {

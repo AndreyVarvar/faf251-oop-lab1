@@ -8,7 +8,7 @@ import java.nio.file.StandardOpenOption;
 public class FileSink implements Sink {
   private Path path;
 
-  FileSink(String filename) {
+  public FileSink(String filename) {
     this.path = Path.of(filename);
   }
 

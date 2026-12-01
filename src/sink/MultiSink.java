@@ -7,11 +7,11 @@ import java.util.function.Predicate;
 public class MultiSink implements Sink {
   private ArrayList<Sink> sinks = new ArrayList<>();
 
-  MultiSink(Sink... sinks) {
+  public MultiSink(Sink... sinks) {
     this.sinks = new ArrayList<>(Arrays.asList(sinks));
   }
 
-  MultiSink() { // we already have an emoty list...
+  public MultiSink() { // we already have an empty list...
   }
 
   public void addSink(Sink sink) {

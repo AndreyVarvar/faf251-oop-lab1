@@ -15,7 +15,23 @@ public class Logger {
     TRACE,
     INFO,
     WARN,
-    ERROR
+    ERROR;
+
+    public static Level fromString(String type) {
+      switch (type) {
+        case "TRACE":
+          return TRACE;
+
+        case "WARN":
+          return WARN;
+
+        case "ERROR":
+          return ERROR;
+
+        default:
+          return INFO;
+      }
+    }
   }
 
   public Logger(String name) {
