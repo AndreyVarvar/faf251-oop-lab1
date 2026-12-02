@@ -8,8 +8,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Config {
-  Map<String, Object> config = new HashMap<>();
+public class Config extends HashMap<String, Object> {
+  public static class ConfigException extends RuntimeException {
+    public ConfigException(String message) {
+      super(message);
+    }
+  }
+
   private Logger logger = new Logger("Config");
 
   public static Config load(String filename) {
@@ -76,21 +81,21 @@ public class Config {
           error(i + 1, "invalid numeric type");
           continue;
         }
-        this.config.put(key, intValue);
+        this.put(key, intValue);
       } else if (type == Type.STRING) {
         String stringValue = parseString(value);
         if (value == null) {
           error(i + 1, "invalid string type");
           continue;
         }
-        this.config.put(key, stringValue);
+        this.put(key, stringValue);
       } else if (type == Type.LIST) {
         List<Object> listValue = parseList(value);
         if (listValue == null) {
           error(i + 1, "invalid list type");
           continue;
         }
-        this.config.put(key, listValue);
+        this.put(key, listValue);
       }
     }
   }
@@ -100,11 +105,11 @@ public class Config {
   }
 
   public Object get(String key) {
-    return this.config.get(key);
+    return this.get(key);
   }
 
   public Object getOr(String key, Object defaultValue) {
-    return this.config.getOrDefault(key, defaultValue);
+    return this.getOrDefault(key, defaultValue);
   }
 
   private List<Object> parseList(String str) {

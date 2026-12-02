@@ -1,0 +1,27 @@
+# logger
+log.name = "MAIN"
+log.level = "TRACE"
+log.sinks = ["console", "file"]
+log.file = "app.log"
+log.format = "pattern"
+log.pattern = "[%t] [%l] %n: %m"
+
+# stations (lab 3)
+station.north.fuel = "ELECTRIC"
+station.north.restaurant = "PEOPLE"
+station.north.queue = "circular"
+station.north.capacity = 8
+
+station.south.fuel = "ELECTRIC"
+station.south.restaurant = "ROBOTS"
+station.south.queue = "linked"
+
+station.express.fuel = "GAS"
+station.express.restaurant = "PEOPLE"
+station.express.queue = "circular"
+station.express.capacity = 4
+
+station.pump-kin.fuel = "GAS"
+station.pump-kin.restaurant = "ROBOTS"
+station.pump-kin.queue = "terrible"
+

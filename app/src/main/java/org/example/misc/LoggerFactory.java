@@ -5,18 +5,13 @@ import java.util.List;
 import org.example.formatter.Formatter;
 import org.example.formatter.JsonFormatter;
 import org.example.formatter.PatternFormatter;
+import org.example.misc.Config.ConfigException;
 import org.example.sink.ConsoleSink;
 import org.example.sink.FileSink;
 import org.example.sink.MultiSink;
 import org.example.sink.Sink;
 
 public class LoggerFactory {
-  public class ConfigException extends Exception {
-    public ConfigException(String message) {
-      super(message);
-    }
-  }
-
   private Config config;
   private Formatter formatter;
   private Sink sink;

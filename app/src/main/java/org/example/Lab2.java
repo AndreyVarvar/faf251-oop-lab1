@@ -41,7 +41,7 @@ public class Lab2 extends Main {
     // step 2: clearn the line
     String cleaned = command[0]; // very primitive cleaning, other extra spaces are not cleaned
 
-    if (cleaned == "") {
+    if (cleaned.equals("")) {
       return; // also an empty line
     }
 

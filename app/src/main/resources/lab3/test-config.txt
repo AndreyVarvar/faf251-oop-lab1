@@ -1,6 +1,0 @@
-log.name = "MAIN"
-log.level = "TRACE"
-log.sinks = ["console", "file"]
-log.file = "app.log"
-log.format = "pattern"
-log.pattern = "[%t] [%l] %n: %m"
