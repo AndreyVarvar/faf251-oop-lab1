@@ -14,7 +14,6 @@ public class LoggerFactory {
   private Formatter formatter;
   private Sink sink;
 
-  @SuppressWarnings("unchecked")
   public LoggerFactory(Config config) throws ConfigException {
     this.config = config;
 

@@ -16,7 +16,10 @@ public class Lab3 extends Main {
   public static LoggerFactory factory;
 
   public static void main(String[] args) throws Exception {
-    Config config = new Config("src/main/resources/lab3/stations-broken.conf");
+    if (args.length == 0) {
+      throw new IllegalArgumentException("No config file was specified");
+    }
+    Config config = new Config(args[0]);
     factory = new LoggerFactory(config);
 
     logger = factory.create("lab3");
