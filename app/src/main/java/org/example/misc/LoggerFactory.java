@@ -4,6 +4,7 @@ import org.example.formatter.Formatter;
 import org.example.formatter.JsonFormatter;
 import org.example.formatter.PatternFormatter;
 import org.example.misc.Config.ConfigException;
+import org.example.sink.AsyncSink;
 import org.example.sink.ConsoleSink;
 import org.example.sink.FileSink;
 import org.example.sink.MultiSink;
@@ -52,7 +53,7 @@ public class LoggerFactory {
     Logger.setLogLevel(level);
 
     this.formatter = formatter;
-    this.sink = sink;
+    this.sink = new AsyncSink(sink);
   }
 
   public Logger create(String name) {

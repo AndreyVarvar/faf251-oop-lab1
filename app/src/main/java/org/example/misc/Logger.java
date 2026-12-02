@@ -74,4 +74,36 @@ public class Logger {
     String formattedString = formatter.format(logLevel, this.name, message, color, args);
     sink.write(formattedString);
   }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public static Level getLevel() {
+    return level;
+  }
+
+  public static void setLevel(Level level) {
+    Logger.level = level;
+  }
+
+  public Formatter getFormatter() {
+    return formatter;
+  }
+
+  public void setFormatter(Formatter formatter) {
+    this.formatter = formatter;
+  }
+
+  public Sink getSink() {
+    return sink;
+  }
+
+  public void setSink(Sink sink) {
+    this.sink = sink;
+  }
 }

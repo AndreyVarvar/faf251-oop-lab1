@@ -12,6 +12,7 @@ import org.example.lab3.Statistics;
 import org.example.misc.Config;
 import org.example.misc.Logger;
 import org.example.misc.LoggerFactory;
+import org.example.sink.AsyncSink;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -63,5 +64,7 @@ public class Lab3 extends Main {
     String json = gson.toJson(new Statistics());
 
     logger.info("Final stats: %", json);
+
+    logger.getSink().close();
   }
 }
