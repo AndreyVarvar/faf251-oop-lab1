@@ -18,8 +18,11 @@ public class StationFactory {
 
   public CarStation create(String name) {
     logger.trace("creating a car station with name '%'", name);
+
+    Tokens tokens = Tokens.tokenize((String) this.config.getOr("station." + name, ""), " ");
+
     Refuelable station;
-    String stationType = (String) this.config.getOr("station." + name + ".fuel", "none");
+    String stationType = tokens.getOr(0, "none");
     switch (stationType) {
       case "GAS":
         station = new GasStation();
@@ -34,7 +37,7 @@ public class StationFactory {
     }
 
     Dineable restaurant;
-    String restaurantType = (String) this.config.getOr("station." + name + ".restaurant", "none");
+    String restaurantType = tokens.getOr(1, "none");
     switch (restaurantType) {
       case "PEOPLE":
         restaurant = new PeopleDinner();
@@ -44,16 +47,28 @@ public class StationFactory {
         restaurant = new RobotDinner();
         break;
 
+      case "NONE":
+        restaurant = null;
+        break;
+
       default:
-        throw new Config.ConfigException("Expected either 'PEOPLE' or 'ROBOTS' type, but got '" + restaurantType + "'");
+        throw new Config.ConfigException(
+            "Expected either 'PEOPLE', 'ROBOTS', or 'NONE' type, but got '" + restaurantType + "'");
     }
 
     Queue<Car> queue;
-    String queueType = (String) this.config.getOr("station." + name + ".queue", "none");
-    Integer capacity = (Integer) this.config.getOr("station." + name + ".capacity", null);
+    String queueType = tokens.getOr(2, "none");
+    String capacityString = tokens.getOr(3, "-1");
+    Integer capacity;
+    try {
+      capacity = Integer.parseInt(capacityString);
+    } catch (NumberFormatException e) {
+      throw new Config.ConfigException("Invalid numeric format: '" + capacityString + "'");
+    }
+
     switch (queueType) {
       case "circular":
-        if (capacity == null) {
+        if (capacity == -1) {
           throw new Config.ConfigException("No capacity for " + queueType + " was specified");
         }
         queue = new CircularQueue<>(capacity);
@@ -71,6 +86,8 @@ public class StationFactory {
         throw new Config.ConfigException("Unknown queue type: '" + queueType + "'");
     }
 
+    logger.info("A station was build ('%', '%', '%', '%')", name, queueType,
+        stationType, restaurantType);
     return new CarStation(name, queue, station, restaurant);
   }
 
@@ -86,7 +103,11 @@ public class StationFactory {
 
     ArrayList<CarStation> stations = new ArrayList<>();
     for (String name : stationNames) {
-      stations.add(this.create(name));
+      try {
+        stations.add(this.create(name));
+      } catch (Config.ConfigException e) {
+        logger.error("Station '%' is broken", name);
+      }
     }
 
     return stations;

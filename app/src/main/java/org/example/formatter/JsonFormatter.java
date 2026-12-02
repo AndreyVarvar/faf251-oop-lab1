@@ -17,7 +17,7 @@ public class JsonFormatter extends AbstractFormatter {
         jsonFormat("time", getTimestamp()),
         jsonFormat("level", logLevel.toString()),
         jsonFormat("logger", loggerName),
-        jsonFormat("message", message),
+        jsonFormat("message", specialCharFormat(message, args)),
         "}" };
 
     return String.join(", ", json);

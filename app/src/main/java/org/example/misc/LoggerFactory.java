@@ -1,7 +1,5 @@
 package org.example.misc;
 
-import java.util.List;
-
 import org.example.formatter.Formatter;
 import org.example.formatter.JsonFormatter;
 import org.example.formatter.PatternFormatter;
@@ -20,7 +18,7 @@ public class LoggerFactory {
   public LoggerFactory(Config config) throws ConfigException {
     this.config = config;
 
-    List<String> sinks = (List<String>) this.config.getOr("log.sinks", "console");
+    Tokens sinks = Tokens.tokenize((String) this.config.getOr("log.sinks", "console"), ",");
 
     String filename = (String) this.config.getOr("log.file", "app.log");
 

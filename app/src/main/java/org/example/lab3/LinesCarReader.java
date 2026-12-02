@@ -92,6 +92,7 @@ public class LinesCarReader implements CarReader {
       return null;
     }
 
+    logger.trace("Car '%' was read", id);
     return new Car(id, carType, passengers, isDining, consumption);
   }
 }

@@ -24,6 +24,14 @@ public class Tokens implements Iterable<String> {
     }
   }
 
+  public String getOr(int index, String defaultVal) {
+    if (this.tokens.size() <= index) {
+      return defaultVal;
+    }
+
+    return this.get(index);
+  }
+
   public int size() {
     return this.tokens.size();
   }

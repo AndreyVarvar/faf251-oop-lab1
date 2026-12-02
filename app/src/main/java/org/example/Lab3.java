@@ -2,10 +2,11 @@ package org.example;
 
 import java.util.List;
 
+import org.example.lab3.Car;
 import org.example.lab3.CarReader;
-import org.example.lab3.CarStation;
+import org.example.lab3.Dispatcher;
+import org.example.lab3.JsonCarReader;
 import org.example.lab3.LinesCarReader;
-import org.example.lab3.StationFactory;
 import org.example.misc.Config;
 import org.example.misc.Logger;
 import org.example.misc.LoggerFactory;
@@ -15,17 +16,36 @@ public class Lab3 extends Main {
   public static LoggerFactory factory;
 
   public static void main(String[] args) throws Exception {
-    Config config = new Config("src/main/resources/lab3/config.txt");
+    Config config = new Config("src/main/resources/lab3/stations-broken.conf");
     factory = new LoggerFactory(config);
 
     logger = factory.create("lab3");
 
-    CarReader reader = new LinesCarReader();
-    reader.read("src/main/resources/lab3/cars.txt");
+    String input = (String) config.getOr("input", "none.unknown");
+    if (input == "none.unknown") {
+      throw new Config.ConfigException("No car list file was specified.");
+    }
 
-    StationFactory stationFactory = new StationFactory(config);
-    List<CarStation> stations = stationFactory.getAll();
+    CarReader reader;
+    if (input.endsWith(".txt")) {
+      reader = new LinesCarReader();
+    } else if (input.endsWith(".json")) {
+      reader = new JsonCarReader();
+    } else {
+      throw new Config.ConfigException("Unknown car list file extension: '" + input + "'");
+    }
 
-    System.out.println(stations.get(0));
+    List<Car> cars = reader.read(input);
+
+    Dispatcher dispatcher = new Dispatcher(config);
+
+    for (Car car : cars) {
+      try {
+        dispatcher.dispatch(car);
+      } catch (Dispatcher.NoStationException e) {
+        logger.error("No free station was found for car '%'", car.getId());
+      }
+    }
+    dispatcher.finish();
   }
 }
