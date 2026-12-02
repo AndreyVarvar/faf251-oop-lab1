@@ -1,0 +1,13 @@
+{
+    "SEED": 1796208551,
+    "TOTAL": 40,
+    "REJECTED": 10,
+    "ELECTRIC": 10,
+    "GAS": 20,
+    "PEOPLE": 12,
+    "ROBOTS": 18,
+    "DINING": 12,
+    "NOT_DINING": 18,
+    "DINING_BY": {"PEOPLE": 4, "ROBOTS": 8},
+    "CONSUMPTION": {"ELECTRIC": 325, "GAS": 610}
+}

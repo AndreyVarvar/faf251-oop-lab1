@@ -1,0 +1,19 @@
+# logger
+log.name = MAIN
+log.level = TRACE
+log.sinks = console, file
+log.file = app.log
+log.format = pattern
+log.pattern = [%t] [%l] %n: %m
+
+# stations (lab 3)
+input = src/main/resources/lab3/cars.txt
+serve.every = 5
+
+# name = fuel restaurant queue capacity
+station.north = ELECTRIC PEOPLE circular 8
+# linked queue for south station does not need a capacity
+station.south = ELECTRIC ROBOTS linked
+station.express = GAS PEOPLE circular 4
+station.pump-kin = GAS ROBOTS terrible
+
