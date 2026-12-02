@@ -1,7 +1,7 @@
 {
     "SEED": 1796208551,
-    "TOTAL": 30,
-    "REJECTED": 0,
+    "TOTAL": 60,
+    "REJECTED": 30,
     "ELECTRIC": 10,
     "GAS": 20,
     "PEOPLE": 12,

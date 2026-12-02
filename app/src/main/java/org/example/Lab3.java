@@ -1,5 +1,6 @@
 package org.example;
 
+import java.lang.reflect.Modifier;
 import java.util.List;
 
 import org.example.lab3.Car;
@@ -7,9 +8,13 @@ import org.example.lab3.CarReader;
 import org.example.lab3.Dispatcher;
 import org.example.lab3.JsonCarReader;
 import org.example.lab3.LinesCarReader;
+import org.example.lab3.Statistics;
 import org.example.misc.Config;
 import org.example.misc.Logger;
 import org.example.misc.LoggerFactory;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 public class Lab3 extends Main {
   public static Logger logger;
@@ -50,5 +55,13 @@ public class Lab3 extends Main {
       }
     }
     dispatcher.finish();
+
+    Gson gson = new GsonBuilder()
+        .excludeFieldsWithModifiers(Modifier.TRANSIENT)
+        .setPrettyPrinting()
+        .create();
+    String json = gson.toJson(new Statistics());
+
+    logger.info("Final stats: %", json);
   }
 }

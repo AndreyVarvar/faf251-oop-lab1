@@ -10,6 +10,8 @@ import java.util.stream.Stream;
 import org.example.Lab3;
 import org.example.lab3.Car.CarType;
 import org.example.lab3.Car.Passengers;
+import org.example.lab3.Statistics.Consumption;
+import org.example.lab3.Statistics.DiningBy;
 import org.example.misc.Logger;
 import org.example.misc.Tokens;
 
@@ -28,6 +30,7 @@ public class LinesCarReader implements CarReader {
       ArrayList<Car> carsParsing = new ArrayList<>();
 
       for (int i = 0; i < lines.size(); i++) {
+        Statistics.bumpTotal();
         String line = lines.get(i);
 
         Tokens tokens = Tokens.tokenize(line, " ");
@@ -35,6 +38,7 @@ public class LinesCarReader implements CarReader {
         Car car = carFromTokens(tokens);
 
         if (car == null) {
+          Statistics.bumpRejected();
           logger.info("Car % was rejected", i + 1);
           continue; // no car...
         }
@@ -90,6 +94,36 @@ public class LinesCarReader implements CarReader {
     } catch (NumberFormatException e) {
       logger.error("Consumption nust be a number, got '%'", consumptionString);
       return null;
+    }
+
+    if (consumption <= 0.0) {
+      logger.error("Consumption must be a number bigger than 0, gor '%'", consumption);
+      return null;
+    }
+
+    if (carType == CarType.ELECTRIC) {
+      Statistics.bumpElectric();
+      Consumption.bumpElectricBy(consumption);
+    } else if (carType == CarType.GAS) {
+      Statistics.bumpGas();
+      Consumption.bumpGasBy(consumption);
+    }
+
+    if (passengers == Passengers.PEOPLE) {
+      Statistics.bumpPeople();
+    } else if (passengers == Passengers.ROBOTS) {
+      Statistics.bumpRobots();
+    }
+
+    if (isDining) {
+      Statistics.bumpDining();
+      if (passengers == Passengers.ROBOTS) {
+        DiningBy.bumpRobots();
+      } else if (passengers == Passengers.PEOPLE) {
+        DiningBy.bumpPeople();
+      }
+    } else {
+      Statistics.bumpNotDining();
     }
 
     logger.trace("Car '%' was read", id);
